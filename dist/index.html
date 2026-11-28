@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daniel Hong's trilingual résumé and robotics portfolio.">
+  <title>Daniel Hong · 홍준우</title>
+  <style>
+    :root{--ink:#161a1d;--muted:#8a9199;--mid:#5d656c;--line:#eceef0;--pill:#f2f4f5;--tag:#a95437;--blue:#2f6fdc;--violet:#7c5cd6;--pink:#e0508a;--grad:linear-gradient(135deg,#2f6fdc,#7c5cd6 55%,#e0508a)}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font:15.5px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans KR","Noto Sans SC","Malgun Gothic","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}a:hover{color:var(--blue)}
+    .shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+    .side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;background:#fafafa;border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:2px}
+    .brand{font-weight:600;font-size:14.5px;padding:2px 10px 16px}
+    .nav{border:0;background:none;font:inherit;font-size:14.5px;color:var(--mid);text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer}
+    .nav:hover{background:#f0f2f3;color:var(--ink)}
+    .nav.active{background:#e9ecee;color:var(--ink);font-weight:550}
+    .sep{height:1px;background:var(--line);margin:10px 8px}
+    .panel{display:none}.panel.active{display:block}
+    .soon{margin:0;color:var(--muted);font-size:14.5px}
+    .page{max-width:700px;margin:0 auto;padding:36px 22px 56px}
+    .top{display:flex;justify-content:flex-end;margin-bottom:34px}
+    .langs{font-size:13px;color:var(--muted);background:var(--pill);border-radius:999px;padding:3px}
+    .langs button{border:0;background:none;font:inherit;color:var(--muted);padding:3px 10px;border-radius:999px;cursor:pointer}
+    .langs button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0001;cursor:default}
+    .id{display:flex;gap:16px;align-items:center;margin-bottom:38px}
+    .avatar{flex:0 0 88px;width:88px;height:88px;border-radius:50%;overflow:hidden;position:relative;background:#e9edf3;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .avatar.nophoto:after{content:"JH";position:absolute;inset:0;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:600;font-size:28px;letter-spacing:.03em}
+    h1{font-size:22px;font-weight:600;margin:0}.ko{font-weight:400;color:var(--muted);font-size:.78em;margin-left:6px}
+    .role{margin:1px 0 7px;color:var(--mid);font-size:14.5px}
+    .pill{display:inline-block;background:var(--pill);color:var(--mid);font-size:12.5px;padding:1px 10px;border-radius:5px}
+    .pill:hover{background:#e6ebf7;color:var(--blue)}
+    section{margin-bottom:38px}
+    h2{font-size:14.5px;font-weight:600;margin:0 0 14px}
+    .about{margin:0;color:#2b3237;max-width:600px}
+    .row{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:12px 0}
+    .when{color:var(--muted);font-size:13px;padding-top:2px}
+    .title{font-weight:550}
+    .title a:after{content:" ↗";color:var(--muted);font-size:12px}
+    .meta{color:var(--mid);font-size:14.5px}
+    .desc{margin:8px 0 0;color:#2b3237;font-size:14.5px;max-width:520px}
+    .videos{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+    .vid{margin:0;width:160px}
+    .vid .frame{position:relative;width:100%;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#101a22;box-shadow:0 2px 10px #0002}
+    .play{position:absolute;inset:0;display:block}.play img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.play:hover img{transform:scale(1.04)}.btn-play{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#ffffffee;box-shadow:0 3px 12px #0004}.btn-play:after{content:"";position:absolute;left:16px;top:12px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:14px solid #e0508a}
+    .videos.wide .vid{width:calc((100% - 12px)/2)}.videos.wide .frame{aspect-ratio:16/9}.vid figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+    .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+    .tag{font-size:12.5px;padding:1px 9px;border-radius:999px;background:#e8effc;color:#1d4fa8}
+    .tag:nth-child(4n+2){background:#eee9fb;color:#5a3fb0}
+    .tag:nth-child(4n+3){background:#fde9f1;color:#b0245c}
+    .tag:nth-child(4n+4){background:#e1f4f0;color:#17715f}
+    .draft{margin-left:6px;font-size:11px;color:var(--tag);border:1px solid #dbb095;border-radius:3px;padding:0 5px;white-space:nowrap;font-weight:400}
+    .rows-sep .row{border-top:1px solid var(--line)}.rows-sep .row:first-of-type{border-top:0}
+    footer{border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:560px){.row{grid-template-columns:1fr;gap:2px}.top{margin-bottom:22px}.vid{width:calc(50% - 6px)}}
+    @media(max-width:760px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px;gap:4px}.brand,.sep{display:none}.nav{white-space:nowrap}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="side" aria-label="Sections">
+      <div class="brand">Daniel Hong <span class="ko">홍준우</span></div>
+      <button class="nav" data-panel="home" data-i="navHome">Home</button>
+      <button class="nav" data-panel="exp" data-i="navExp">Experience</button>
+      <button class="nav" data-panel="study" data-i="navStudy">Study</button>
+      <button class="nav" data-panel="likes" data-i="navLikes">Likes</button>
+      <button class="nav" data-panel="pics" data-i="navPics">Pictures</button>
+      <div class="sep"></div>
+      <button class="nav" data-panel="cv" data-i="navCV">CV</button>
+      <button class="nav" data-panel="recs" data-i="navRecs">Recommendations</button>
+      <button class="nav" data-panel="ach" data-i="navAch">Achievements</button>
+    </nav>
+    <main>
+    <div class="page" style="padding-bottom:0"><div class="top"><div class="langs" aria-label="Language selector"><button class="lang" data-lang="en">EN</button><button class="lang" data-lang="zh">简中</button><button class="lang" data-lang="ko">한국어</button></div></div>
+    </div>
+    <div class="page" style="padding-top:0">
+      <div class="panel" id="panel-home">
+    <header class="id">
+      <div class="avatar" id="avatar"><img src="photo.jpg" alt="Daniel Hong" onerror="document.getElementById('avatar').classList.add('nophoto');this.remove()"></div>
+      <div>
+        <h1>Daniel Hong <span class="ko">홍준우</span></h1>
+        <p class="role" data-i="role">Computer science student in Budapest · robotics</p>
+        <a class="pill" href="https://github.com/JunwooHong" target="_blank" rel="noopener noreferrer">github.com/JunwooHong</a>
+      </div>
+    </header>
+    <section id="about">
+      <h2 data-i="aboutTitle">About</h2>
+      <p class="about" data-i="aboutCopy">I'm a computer science student at ELTE. I'm interested in computer vision, robotics, and human–robot interaction, and I'm building a camera-based gesture interface that lets a person direct a Unitree Go2 quadruped with simple hand poses. I work in Korean, Chinese, and English, and I'm learning Hungarian.</p>
+    </section>
+    <section id="contact">
+      <h2 data-i="contactTitle">Contact</h2>
+      <p class="about" data-i="contactText">Code and projects are on GitHub: <a href="https://github.com/JunwooHong" target="_blank" rel="noopener noreferrer">github.com/JunwooHong</a></p>
+    </section>
+      </div>
+      <div class="panel" id="panel-exp">
+    <section id="projects">
+      <h2 data-i="projectsTitle">Projects</h2>
+      <div class="row">
+        <div class="when">2026 — <span data-i="present">Now</span></div>
+        <div>
+          <div class="title"><a href="https://github.com/JunwooHong/go2-gesture-control" target="_blank" rel="noopener noreferrer" data-i="projName">Go2 gesture control</a></div>
+          <div class="meta" data-i="projMeta">BSc thesis project · Unitree Go2</div>
+          <p class="desc" data-i="projDesc">A camera reads hand poses in real time with MediaPipe, stabilizes the detections, and previews a path before the robot moves. Commands go to the Go2 through Unitree SDK 2. Physical tests are supervised and fail closed, and offline regression tests check the recognition logic.</p>
+          <div class="videos">
+            <figure class="vid"><div class="frame"><a class="play" href="https://youtube.com/shorts/0KPLzOxJmhk" target="_blank" rel="noopener noreferrer" aria-label="Play demo on YouTube"><img src="https://img.youtube.com/vi/0KPLzOxJmhk/hqdefault.jpg" alt="" loading="lazy"><span class="btn-play"></span></a></div><figcaption data-i="version3">Demo · version 3</figcaption></figure>
+            <figure class="vid"><div class="frame"><a class="play" href="https://youtube.com/shorts/qXpzstQ1TF8" target="_blank" rel="noopener noreferrer" aria-label="Play demo on YouTube"><img src="https://img.youtube.com/vi/qXpzstQ1TF8/hqdefault.jpg" alt="" loading="lazy"><span class="btn-play"></span></a></div><figcaption data-i="version4">Demo · version 4</figcaption></figure>
+          </div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">MediaPipe</span><span class="tag">OpenCV</span><span class="tag">MuJoCo</span><span class="tag">Unitree SDK 2</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2022</div>
+        <div>
+          <div class="title"><a href="https://github.com/seongyun325/ROS-project" target="_blank" rel="noopener noreferrer" data-i="proj2Name">Autonomous patrol robot on a TurtleBot3</a></div>
+          <div class="meta" data-i="proj2Meta">Team project (4 members) · ROS 2 · TurtleBot3 Burger</div>
+          <p class="desc" data-i="proj2Desc">A robot that patrols an area along waypoints, detects nearby objects with LiDAR, recognizes colored targets with OpenCV, and triggers a toy airsoft pistol through an Arduino relay. My part: the Raspberry Pi–Arduino serial link (pyserial) and the SLAM- and navigation-based patrol.</p>
+          <div class="videos wide">
+            <figure class="vid"><div class="frame"><a class="play" href="https://youtu.be/aBAma_O6Wjo" target="_blank" rel="noopener noreferrer" aria-label="Play demo on YouTube"><img src="https://img.youtube.com/vi/aBAma_O6Wjo/mqdefault.jpg" alt="" loading="lazy"><span class="btn-play"></span></a></div><figcaption data-i="demo1">Demo 1</figcaption></figure>
+            <figure class="vid"><div class="frame"><a class="play" href="https://youtu.be/tuxxZ9gFAUU" target="_blank" rel="noopener noreferrer" aria-label="Play demo on YouTube"><img src="https://img.youtube.com/vi/tuxxZ9gFAUU/mqdefault.jpg" alt="" loading="lazy"><span class="btn-play"></span></a></div><figcaption data-i="demo2">Demo 2</figcaption></figure>
+            <figure class="vid"><div class="frame"><a class="play" href="https://youtu.be/5W0wXeKamWA" target="_blank" rel="noopener noreferrer" aria-label="Play demo on YouTube"><img src="https://img.youtube.com/vi/5W0wXeKamWA/mqdefault.jpg" alt="" loading="lazy"><span class="btn-play"></span></a></div><figcaption data-i="demo3">Demo 3</figcaption></figure>
+            <figure class="vid"><div class="frame"><a class="play" href="https://youtu.be/iZEFn3Cl3Mw" target="_blank" rel="noopener noreferrer" aria-label="Play demo on YouTube"><img src="https://img.youtube.com/vi/iZEFn3Cl3Mw/mqdefault.jpg" alt="" loading="lazy"><span class="btn-play"></span></a></div><figcaption data-i="demo4">Navigation</figcaption></figure>
+          </div>
+          <div class="tags"><span class="tag">ROS 2</span><span class="tag">TurtleBot3</span><span class="tag">SLAM</span><span class="tag">Navigation</span><span class="tag">LiDAR</span><span class="tag">OpenCV</span><span class="tag">Raspberry Pi</span><span class="tag">Arduino</span></div>
+        </div>
+      </div>
+    </section>
+      </div>
+      <div class="panel" id="panel-study">
+    <section id="education" class="rows-sep">
+      <h2 data-i="educationTitle">Education</h2>
+      <div class="row">
+        <div class="when">2024 — 2027 <span data-i="expected">(expected)</span></div>
+        <div>
+          <div class="title" data-i="eduName">Eötvös Loránd University (ELTE)</div>
+          <div class="meta" data-i="eduMeta">B.Sc. in Computer Science · Faculty of Informatics, Budapest</div>
+          <p class="desc" data-i="eduDesc">Coursework includes algorithms and data structures, operating systems, artificial intelligence, software technology, and probability and statistics; compilers in progress.</p>
+        </div>
+      </div>
+    </section>
+    <section id="skills" class="rows-sep">
+      <h2 data-i="skillsTitle">Skills</h2>
+      <div class="row"><div class="when" data-i="skProg">Programming</div><div class="tags" style="margin:0"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">C</span><span class="tag">C#</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">Haskell</span><span class="tag">SQL</span></div></div>
+      <div class="row"><div class="when" data-i="skRobot">Robotics &amp; vision</div><div class="tags" style="margin:0"><span class="tag">MediaPipe</span><span class="tag">OpenCV</span><span class="tag">MuJoCo</span><span class="tag">ROS 2</span><span class="tag">Unitree SDK 2</span><span class="tag">ONNX Runtime</span></div></div>
+      <div class="row"><div class="when" data-i="skSys">Systems &amp; web</div><div class="tags" style="margin:0"><span class="tag">Linux / WSL</span><span class="tag">TCP/UDP sockets</span><span class="tag">Oracle Database</span><span class="tag">Web development</span><span class="tag">Git / GitHub</span></div></div>
+      <div class="row"><div class="when" data-i="skLang">Languages</div><div class="meta" data-i="langList">Korean (native) · Chinese (native) · English (fluent) · Hungarian (A2)</div></div>
+    </section>
+      </div>
+      <div class="panel" id="panel-likes">
+      <section><h2 data-i="navLikes">Likes</h2><p class="soon" data-i="soon">Coming soon</p></section>
+      </div>
+      <div class="panel" id="panel-pics">
+      <section><h2 data-i="navPics">Pictures</h2><p class="soon" data-i="soon">Coming soon</p></section>
+      </div>
+      <div class="panel" id="panel-cv">
+      <section><h2 data-i="navCV">CV</h2><p class="soon" data-i="soon">Coming soon</p></section>
+      </div>
+      <div class="panel" id="panel-recs">
+      <section><h2 data-i="navRecs">Recommendations</h2><p class="soon" data-i="soon">Coming soon</p></section>
+      </div>
+      <div class="panel" id="panel-ach">
+      <section><h2 data-i="navAch">Achievements</h2><p class="soon" data-i="soon">Coming soon</p></section>
+      </div>
+    <footer><span>© <span id="year"></span> Daniel Hong</span></footer>
+    </div>
+    </main>
+  </div>
+
+  <script>
+    const copy={
+      en:{navHome:'Home',navExp:'Experience',navStudy:'Study',navLikes:'Likes',navPics:'Pictures',navCV:'CV',navRecs:'Recommendations',navAch:'Achievements',soon:'Coming soon',role:'Computer science student in Budapest · robotics',aboutTitle:'About',aboutCopy:'I\'m a computer science student at ELTE. I\'m interested in computer vision, robotics, and human–robot interaction, and I\'m building a camera-based gesture interface that lets a person direct a Unitree Go2 quadruped with simple hand poses. I work in Korean, Chinese, and English, and I\'m learning Hungarian.',projectsTitle:'Projects',present:'Now',projName:'Go2 gesture control',projMeta:'BSc thesis project · Unitree Go2',projDesc:'A camera reads hand poses in real time with MediaPipe, stabilizes the detections, and previews a path before the robot moves. Commands go to the Go2 through Unitree SDK 2. Physical tests are supervised and fail closed, and offline regression tests check the recognition logic.',version3:'Demo · version 3',version4:'Demo · version 4',proj2Name:'Autonomous patrol robot on a TurtleBot3',proj2Meta:'Team project (4 members) · ROS 2 · TurtleBot3 Burger',proj2Desc:'A robot that patrols an area along waypoints, detects nearby objects with LiDAR, recognizes colored targets with OpenCV, and triggers a toy airsoft pistol through an Arduino relay. My part: the Raspberry Pi–Arduino serial link (pyserial) and the SLAM- and navigation-based patrol.',demo1:'Demo 1',demo2:'Demo 2',demo3:'Demo 3',demo4:'Navigation',educationTitle:'Education',expected:'(expected)',eduName:'Eötvös Loránd University (ELTE)',eduMeta:'B.Sc. in Computer Science · Faculty of Informatics, Budapest',eduDesc:'Coursework includes algorithms and data structures, operating systems, artificial intelligence, software technology, and probability and statistics; compilers in progress.',skillsTitle:'Skills',skProg:'Programming',skRobot:'Robotics & vision',skSys:'Systems & web',skLang:'Languages',langList:'Korean (native) · Chinese (native) · English (fluent) · Hungarian (A2)',contactTitle:'Contact',contactText:'Code and projects are on GitHub: <a href="https://github.com/JunwooHong" target="_blank" rel="noopener noreferrer">github.com/JunwooHong</a>',},
+      zh:{navHome:'主页',navExp:'经历',navStudy:'学业',navLikes:'兴趣',navPics:'照片',navCV:'简历',navRecs:'推荐信',navAch:'成就',soon:'即将添加',role:'布达佩斯计算机科学在读 · 机器人',aboutTitle:'关于我',aboutCopy:'我是 ELTE 的计算机科学本科生，关注计算机视觉、机器人与人机交互，正在做一个基于摄像头的手势接口，让人用简单的手势指挥 Unitree Go2 四足机器人。我使用韩语、中文和英语工作，正在学习匈牙利语。',projectsTitle:'项目',present:'至今',projName:'Go2 手势控制',projMeta:'本科毕业项目 · Unitree Go2',projDesc:'摄像头用 MediaPipe 实时识别手势，稳定识别结果，并在机器人移动前先预览路径。指令通过 Unitree SDK 2 发送给 Go2。实体测试采用人工监督和失效保护流程，并用离线回归测试检查识别逻辑。',version3:'演示 · 版本 3',version4:'演示 · 版本 4',proj2Name:'TurtleBot3 自主巡逻机器人',proj2Meta:'团队项目（4 人）· ROS 2 · TurtleBot3 Burger',proj2Desc:'机器人沿路径点巡逻，用 LiDAR 检测附近物体，用 OpenCV 识别彩色目标，并通过 Arduino 继电器触发一把玩具气枪。我负责树莓派与 Arduino 的串口通信（pyserial），以及基于 SLAM 和导航的巡逻功能。',demo1:'演示 1',demo2:'演示 2',demo3:'演示 3',demo4:'导航',educationTitle:'教育',expected:'（预计）',eduName:'厄特沃什·罗兰大学（ELTE）',eduMeta:'计算机科学学士 · 信息学院，布达佩斯',eduDesc:'修读课程包括算法与数据结构、操作系统、人工智能、软件技术、概率与统计；编译原理在读。',skillsTitle:'技能',skProg:'编程',skRobot:'机器人与视觉',skSys:'系统与网页',skLang:'语言',langList:'韩语（母语）· 中文（母语）· 英语（流利）· 匈牙利语（A2）',contactTitle:'联系',contactText:'代码和项目都在 GitHub：<a href="https://github.com/JunwooHong" target="_blank" rel="noopener noreferrer">github.com/JunwooHong</a>',},
+      ko:{navHome:'홈',navExp:'경험',navStudy:'학업',navLikes:'관심사',navPics:'사진',navCV:'이력서',navRecs:'추천서',navAch:'성과',soon:'곧 추가됩니다',role:'부다페스트 컴퓨터 과학 전공 · 로보틱스',aboutTitle:'소개',aboutCopy:'ELTE에서 컴퓨터 과학을 공부하고 있습니다. 컴퓨터 비전, 로보틱스, 인간–로봇 상호작용에 관심이 있으며, 간단한 손동작으로 Unitree Go2 사족보행 로봇을 지휘하는 카메라 기반 제스처 인터페이스를 만들고 있습니다. 한국어, 중국어, 영어로 일하고 헝가리어를 배우고 있습니다.',projectsTitle:'프로젝트',present:'현재',projName:'Go2 제스처 제어',projMeta:'학사 졸업 프로젝트 · Unitree Go2',projDesc:'카메라가 MediaPipe로 손동작을 실시간 인식하고 결과를 안정화하며, 로봇이 움직이기 전에 경로를 미리 보여 줍니다. 명령은 Unitree SDK 2를 통해 Go2에 전달됩니다. 실물 시험은 감독 하에 fail-closed 방식으로 진행하고, 오프라인 회귀 테스트로 인식 로직을 검증합니다.',version3:'데모 · 버전 3',version4:'데모 · 버전 4',proj2Name:'TurtleBot3 자율주행 순찰 로봇',proj2Meta:'팀 프로젝트(4명) · ROS 2 · TurtleBot3 Burger',proj2Desc:'waypoint를 따라 구역을 순찰하고, LiDAR로 주변 물체를 감지하며, OpenCV로 색상 표적을 식별해 Arduino 릴레이로 장난감 전동건을 작동시키는 로봇입니다. 저는 라즈베리파이–Arduino 시리얼 연동(pyserial)과 SLAM·navigation 기반 순찰 기능을 맡았습니다.',demo1:'데모 1',demo2:'데모 2',demo3:'데모 3',demo4:'내비게이션 자율주행',educationTitle:'학력',expected:'(예정)',eduName:'외트뵈시 로란드 대학교(ELTE)',eduMeta:'컴퓨터과학 학사 · 정보학부, 부다페스트',eduDesc:'알고리즘과 자료구조, 운영체제, 인공지능, 소프트웨어 기술, 확률과 통계 등을 이수했고 컴파일러 과목을 수강 중입니다.',skillsTitle:'기술',skProg:'프로그래밍',skRobot:'로보틱스 · 비전',skSys:'시스템 · 웹',skLang:'언어',langList:'한국어(모국어) · 중국어(모국어) · 영어(유창) · 헝가리어(A2)',contactTitle:'연락',contactText:'코드와 프로젝트는 GitHub에서 볼 수 있습니다: <a href="https://github.com/JunwooHong" target="_blank" rel="noopener noreferrer">github.com/JunwooHong</a>',}
+    };
+    function setLang(lang){
+      document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+      document.querySelectorAll('[data-i]').forEach(el=>{const v=copy[lang][el.dataset.i];if(v)el.innerHTML=v});
+      document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+      try{localStorage.setItem('portfolio-language',lang)}catch(e){}
+    }
+    document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    let saved='en';try{saved=localStorage.getItem('portfolio-language')||'en'}catch(e){}
+    setLang(copy[saved]?saved:'en');
+
+    function showPanel(id){
+      const ok=document.getElementById('panel-'+id);if(!ok)id='home';
+      document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));
+      document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.panel===id));
+      try{history.replaceState(null,'','#'+id)}catch(e){}
+      window.scrollTo(0,0);
+    }
+    document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.panel)));
+    showPanel(location.hash.slice(1)||'home');
+  </script>
+</body>
+</html>
